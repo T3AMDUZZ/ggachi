@@ -69,6 +69,7 @@ function LoginForm({ onSuccess }: { onSuccess: () => void }) {
 function Dashboard({ onLogout }: { onLogout: () => void }) {
   const [items, setItems] = useState<Reservation[]>([])
   const [filter, setFilter] = useState<'all' | Reservation['status']>('all')
+  const [detail, setDetail] = useState<Reservation | null>(null)
 
   async function refresh() {
     setItems(await listReservations())
@@ -165,7 +166,21 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
                     <td>{r.name}</td>
                     <td>{r.phone}</td>
                     <td className="admin__items">
-                      {items.map((i) => `${i.menuName} x${i.quantity}`).join(', ') || '-'}
+                      {items.length === 0 ? (
+                        '-'
+                      ) : (
+                        <button
+                          type="button"
+                          className="admin__items-summary"
+                          onClick={() => setDetail(r)}
+                        >
+                          <span className="admin__items-text">
+                            {items[0].menuName}
+                            {items.length > 1 && ` 외 ${items.length - 1}개 메뉴`}
+                          </span>
+                          <span className="admin__items-more">자세히</span>
+                        </button>
+                      )}
                     </td>
                     <td>{total > 0 ? total.toLocaleString('ko-KR') + '원' : '-'}</td>
                     <td>
@@ -193,6 +208,100 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
           </table>
         </div>
       )}
+
+      {detail && <OrderDetailModal reservation={detail} onClose={() => setDetail(null)} />}
+    </div>
+  )
+}
+
+function OrderDetailModal({
+  reservation: r,
+  onClose,
+}: {
+  reservation: Reservation
+  onClose: () => void
+}) {
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      if (e.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [onClose])
+
+  const items = r.items ?? []
+  const total = items.reduce((s, i) => s + (i.price ?? 0) * i.quantity, 0)
+
+  return (
+    <div className="order-modal" onClick={onClose}>
+      <div
+        className="order-modal__sheet"
+        role="dialog"
+        aria-modal="true"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="order-modal__head">
+          <h2>주문서</h2>
+          <button className="order-modal__close" onClick={onClose} aria-label="닫기">
+            ✕
+          </button>
+        </div>
+
+        <dl className="order-modal__meta">
+          <div>
+            <dt>주문자</dt>
+            <dd>{r.name}</dd>
+          </div>
+          <div>
+            <dt>연락처</dt>
+            <dd>{r.phone}</dd>
+          </div>
+          <div>
+            <dt>예약일시</dt>
+            <dd>
+              {r.date} {r.time}
+            </dd>
+          </div>
+          <div>
+            <dt>접수시각</dt>
+            <dd>{formatDateTime(r.createdAt)}</dd>
+          </div>
+        </dl>
+
+        <table className="order-modal__items">
+          <thead>
+            <tr>
+              <th>메뉴</th>
+              <th>수량</th>
+              <th>단가</th>
+              <th>금액</th>
+            </tr>
+          </thead>
+          <tbody>
+            {items.map((i, idx) => (
+              <tr key={idx}>
+                <td>{i.menuName}</td>
+                <td>{i.quantity}</td>
+                <td>{i.price != null ? i.price.toLocaleString('ko-KR') + '원' : '시가'}</td>
+                <td>{i.price != null ? (i.price * i.quantity).toLocaleString('ko-KR') + '원' : '-'}</td>
+              </tr>
+            ))}
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colSpan={3}>총액</td>
+              <td>{total > 0 ? total.toLocaleString('ko-KR') + '원' : '-'}</td>
+            </tr>
+          </tfoot>
+        </table>
+
+        {r.memo && (
+          <div className="order-modal__memo">
+            <span className="order-modal__memo-label">메모</span>
+            {r.memo}
+          </div>
+        )}
+      </div>
     </div>
   )
 }

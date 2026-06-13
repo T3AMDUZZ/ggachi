@@ -1258,6 +1258,146 @@ main {
   color: var(--muted);
 }
 
+/* 주문내역 요약 버튼 */
+.admin__items-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: inherit;
+  color: var(--ink);
+  text-align: left;
+}
+.admin__items-text {
+  white-space: normal;
+}
+.admin__items-more {
+  flex: none;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--brick);
+  border: 1.5px solid var(--brick);
+  border-radius: 999px;
+  padding: 2px 9px;
+}
+.admin__items-summary:hover .admin__items-more {
+  background: var(--brick);
+  color: #fff;
+}
+
+/* 주문서 모달 */
+.order-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(52, 36, 26, 0.5);
+}
+.order-modal__sheet {
+  width: 100%;
+  max-width: 480px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 5px 5px 0 var(--ink);
+  padding: 22px 24px 24px;
+}
+.order-modal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.order-modal__head h2 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  margin: 0;
+}
+.order-modal__close {
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  font-size: 15px;
+  line-height: 1;
+}
+.order-modal__close:hover {
+  background: var(--cream);
+}
+.order-modal__meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 16px;
+  margin: 0 0 18px;
+  padding: 14px 16px;
+  background: var(--cream);
+  border-radius: 12px;
+}
+.order-modal__meta div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.order-modal__meta dt {
+  font-size: 12px;
+  color: var(--muted);
+}
+.order-modal__meta dd {
+  margin: 0;
+  font-weight: 600;
+}
+.order-modal__items {
+  width: 100%;
+  border-collapse: collapse;
+}
+.order-modal__items th,
+.order-modal__items td {
+  padding: 9px 6px;
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.order-modal__items th:first-child,
+.order-modal__items td:first-child {
+  text-align: left;
+}
+.order-modal__items th {
+  font-family: var(--font-display);
+  color: var(--muted);
+  font-weight: 400;
+}
+.order-modal__items tfoot td {
+  border-bottom: none;
+  border-top: 2px solid var(--ink);
+  font-weight: 700;
+  font-size: 15px;
+}
+.order-modal__memo {
+  margin-top: 16px;
+  padding: 12px 14px;
+  background: var(--cream);
+  border-radius: 12px;
+  font-size: 14px;
+  white-space: pre-wrap;
+}
+.order-modal__memo-label {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
 /* ---------- Chatbot ---------- */
 .chat-fab {
   position: fixed;
