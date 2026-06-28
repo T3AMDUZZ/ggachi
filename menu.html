@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>메뉴 | 까치커피바</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="menu-page" id="top">
+  <header class="site-header">
+    <nav class="nav">
+      <a href="index.html" class="logo"><span class="logo-mark">ㄱ</span>까치커피바</a>
+      <div class="nav-links">
+        <a href="menu.html" class="active">메뉴</a>
+        <a href="index.html#subscription">정기구독</a>
+        <a href="index.html#notice">공지사항</a>
+        <a href="order.html">주문하기</a>
+      </div>
+      <a class="call-pill" href="tel:0507-1445-6303">전화 주문 0507-1445-6303</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero sub">
+      <div class="hero-content">
+        <h1 class="hero-title serif">MENU</h1>
+        <p class="hero-desc">까치커피바의 모든 메뉴를 한눈에 만나보세요</p>
+      </div>
+    </section>
+
+    <section class="menu-section">
+      <div class="container">
+        <div class="menu-tabs">
+          <button class="active" data-focus="coffee">COFFEE</button>
+          <button data-focus="latte">LATTE</button>
+          <button data-focus="noncoffee">NON COFFEE</button>
+          <button data-focus="smoothie">SMOOTHIE</button>
+          <button data-focus="dessert">DESSERT</button>
+          <span class="menu-notice">모든 음료는 매장에서 정성껏 준비됩니다.</span>
+        </div>
+
+        <div class="menu-board">
+          <div class="menu-col">
+            <section class="menu-group" id="coffee">
+              <h2>COFFEE</h2>
+              <div class="menu-row"><span class="name"><span class="tag">대표</span>410ml 아이스아메리카노</span><span class="price">1,200</span></div>
+              <div class="menu-row"><span class="name">아메리카노</span><span class="price">3,800</span></div>
+              <div class="menu-row"><span class="name">410ml 카페라떼</span><span class="price">1,700</span></div>
+              <div class="menu-row"><span class="name">카페라떼</span><span class="price">4,500</span></div>
+              <div class="menu-row"><span class="name">콜드브루 커피 <small>(디카페인 변경 가능)</small></span><span class="price">3,800</span></div>
+              <div class="menu-row"><span class="name">콜드브루 라떼 <small>(디카페인 변경 가능)</small></span><span class="price">4,400</span></div>
+              <div class="menu-row"><span class="name">핸드드립커피</span><span class="price">5,000</span></div>
+            </section>
+
+            <section class="menu-group" id="latte">
+              <h2>LATTE</h2>
+              <div class="menu-row"><span class="name">더블초코라떼</span><span class="price">4,500</span></div>
+              <div class="menu-row"><span class="name">까치마시멜로모카</span><span class="price">5,500</span></div>
+              <div class="menu-image-pair">
+                <div class="menu-img"><img src="assets/brownie.jpg" alt="더블초코라떼 이미지"></div>
+                <div class="menu-img"><img src="assets/coffee.jpg" alt="카페라떼 이미지"></div>
+              </div>
+            </section>
+
+            <section class="menu-group no-line" id="noncoffee">
+              <h2>NON COFFEE</h2>
+              <div class="menu-row"><span class="name">망고소르베</span><span class="price">3,900</span></div>
+              <div class="menu-row"><span class="name">오리지널딸기스무디</span><span class="price">6,000</span></div>
+              <div class="menu-row"><span class="name">오리지널망고스무디</span><span class="price">6,000</span></div>
+              <div class="menu-row"><span class="name">오리지널블루베리스무디</span><span class="price">6,000</span></div>
+            </section>
+          </div>
+
+          <div class="menu-col">
+            <section class="menu-group" id="dessert">
+              <h2>SIGNATURE</h2>
+              <div class="signature-stack">
+                <article class="feature-row">
+                  <img src="assets/brownie.jpg" alt="브라우니">
+                  <div class="feature-text">
+                    <h3>DOUBLE CHOCOLATE<br>BROWNIE</h3>
+                    <p>매장에서 직접 굽는<br>쫀득한 수제 브라우니</p>
+                    <strong>4,500</strong>
+                  </div>
+                </article>
+                <article class="feature-row">
+                  <img src="assets/madeleine.jpg" alt="마들렌">
+                  <div class="feature-text">
+                    <h3>GGACHI MADELEINE</h3>
+                    <p>겉은 바삭, 속은 촉촉한<br>까치커피바 시그니처 마들렌</p>
+                    <strong>2,900</strong>
+                  </div>
+                </article>
+                <article class="feature-row">
+                  <img src="assets/coffee.jpg" alt="핸드드립 커피">
+                  <div class="feature-text">
+                    <h3>HAND DRIP COFFEE</h3>
+                    <p>신선한 원두로 정성껏 내리는<br>핸드드립 커피</p>
+                    <strong>5,000</strong>
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <section class="menu-group no-line" id="smoothie">
+              <h2>SMOOTHIE</h2>
+              <div class="menu-row"><span class="name">까치라떼</span><span class="price">5,500</span></div>
+              <div class="menu-row"><span class="name">오리지널딸기스무디</span><span class="price">6,000</span></div>
+              <div class="menu-row"><span class="name">오리지널망고스무디</span><span class="price">6,000</span></div>
+              <div class="menu-row"><span class="name">오리지널블루베리스무디</span><span class="price">6,000</span></div>
+              <div class="smoothie-imgs">
+                <div class="menu-img small"><img src="assets/keyring.jpg" alt="스무디 1"></div>
+                <div class="menu-img small"><img src="assets/brownie.jpg" alt="스무디 2"></div>
+                <div class="menu-img small"><img src="assets/madeleine.jpg" alt="스무디 3"></div>
+                <div class="menu-img small"><img src="assets/coffee.jpg" alt="스무디 4"></div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <div class="menu-bottom-note">
+          <p>1인 1음료 주문 부탁드립니다.<br>디카페인 변경을 원하시면 주문 시 말씀해 주세요.</p>
+          <p>상기 메뉴 및 가격은 매장 상황에 따라 변동될 수 있습니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-seal">ㄱ</div>
+      <div>
+        <div>이용안내 | F&amp;A | 개인정보처리방침</div>
+        <p>© 2024 GGACHI COFFEE BAR. ALL RIGHTS RESERVED</p>
+      </div>
+    </div>
+  </footer>
+  <a class="skip-top" href="#top">↑<br>TOP</a>
+  <script src="js/main.js"></script>
+</body>
+</html>
